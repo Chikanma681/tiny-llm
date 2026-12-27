@@ -1,3 +1,4 @@
+import math
 import mlx.core as mx
 from .basics import softmax, linear
 
@@ -9,7 +10,16 @@ def scaled_dot_product_attention_simple(
     scale: float | None = None,
     mask: mx.array | None = None,
 ) -> mx.array:
-    pass
+    QK = query@key.swapaxes(-2,-1)
+    if scale is not None:
+        pass
+    else:
+        scale = 1/math.sqrt(query.shape[-1])
+    QKM = QK*scale
+    if mask is not None:
+        QKM+=mask
+    attn=softmax(QKM,-1)@value
+    return attn
 
 
 class SimpleMultiHeadAttention:
