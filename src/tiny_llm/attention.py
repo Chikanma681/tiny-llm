@@ -10,7 +10,7 @@ def scaled_dot_product_attention_simple(
     scale: float | None = None,
     mask: mx.array | None = None,
 ) -> mx.array:
-    QK = query@key.swapaxes(-2,-1)
+    QK = query@key.swapaxes(-1,-2)
     if scale is not None:
         pass
     else:
