@@ -12,8 +12,11 @@ def linear(
     w: mx.array,
     bias: mx.array | None = None,
 ) -> mx.array:
-    pass
-
+    if bias is not None:
+        out = x@w.T + bias
+    else:
+        out = x@w.T  
+    return out
 
 def silu(x: mx.array) -> mx.array:
     pass
